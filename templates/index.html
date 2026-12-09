@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote Generator with History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>✨ Quote Generator</h1>
+            <p>Get inspired with a new quote every day!</p>
+        </header>
+
+        <section class="quote-card">
+
+            <h2>Your Daily Inspiration</h2>
+
+            <div class="quote-content">
+    <p class="quote-mark">“</p>
+
+    {% if latest_quote %}
+        <p class="quote-text">
+            {{ latest_quote['text'] }}
+        </p>
+
+        <p class="author">
+            — {{ latest_quote['author'] }}
+        </p>
+    {% else %}
+        <p class="quote-text">
+            Click the button below to discover an inspiring quote!
+        </p>
+
+        <p class="author">— Quote Generator</p>
+    {% endif %}
+</div>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="error-message">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('generate_quote') }}" method="POST">
+                <button type="submit">Generate New Quote</button>
+            </form>
+
+        </section>
+
+        <section class="history-section">
+
+            <h2>📚 Quote History</h2>
+            <p>Your latest 10 saved quotes</p>
+
+            {% if history %}
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Quote</th>
+                            <th>Author</th>
+                            <th>Fetched At</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in history %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ item['text'] }}</td>
+                            <td>{{ item['author'] }}</td>
+                            <td>{{ item['fetched_at'] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% else %}
+
+                <p class="empty-message">
+                    No quotes saved yet. Generate your first quote!
+                </p>
+
+            {% endif %}
+
+        </section>
+
+        <footer>
+            <p>Quote Generator with History | Powered by DummyJSON API</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
