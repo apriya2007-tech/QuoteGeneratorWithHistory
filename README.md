@@ -53,7 +53,7 @@ SQLite automatically creates quotes.db when the application starts.
 https://dummyjson.com/quotes/random
 
 ## Screenshot
-Add your application screenshot here.
+![Quote Generator Screenshot](screenshots/quote-generator.png)
 
 ## Author
 Priya
